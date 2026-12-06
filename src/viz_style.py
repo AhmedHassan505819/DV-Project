@@ -74,3 +74,50 @@ def save(fig: plt.Figure, name: str) -> Path:
     path = FIG_DIR / f"{name}.png"
     fig.savefig(path)
     return path
+
+
+# ---------------------------------------------------------------------------
+# Plotly (interactive charts) - the same palette and typography as matplotlib
+# ---------------------------------------------------------------------------
+HTML_DIR = Path(__file__).resolve().parents[1] / "reports" / "interactive"
+
+# Plotly colour scales built from the same ramps.
+PLOTLY_SEQUENTIAL = [[i / (len(SEQUENTIAL_BLUE) - 1), c] for i, c in enumerate(SEQUENTIAL_BLUE)]
+PLOTLY_DIVERGING = [[i / (len(DIVERGING) - 1), c] for i, c in enumerate(DIVERGING)]
+
+
+def plotly_template(name: str = "dv") -> str:
+    """Register and activate a Plotly template matching apply_style().
+
+    Recessive grid and axes, left-aligned titles, text in ink colours (never a
+    series colour), categorical colours in the fixed validated order, and a
+    readable hover label. Returns the template name.
+    """
+    import plotly.graph_objects as go
+    import plotly.io as pio
+
+    axis = dict(gridcolor=GRID, linecolor=AXIS, zerolinecolor=AXIS, tickcolor=AXIS,
+                tickfont=dict(color=INK_SECONDARY, size=11), title=dict(font=dict(color=INK_SECONDARY, size=12)),
+                showline=True, ticks="outside", ticklen=4)
+    pio.templates[name] = go.layout.Template(layout=dict(
+        font=dict(family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif", color=INK, size=12),
+        title=dict(x=0.01, xanchor="left", font=dict(size=16, color=INK)),
+        paper_bgcolor="white", plot_bgcolor="white",
+        colorway=CATEGORICAL,
+        xaxis=dict(axis, showgrid=False), yaxis=dict(axis, showgrid=True, showline=False, ticks=""),
+        legend=dict(font=dict(color=INK, size=11), bgcolor="rgba(255,255,255,0)"),
+        hoverlabel=dict(bgcolor="white", bordercolor=AXIS, font=dict(color=INK, size=12)),
+        colorscale=dict(sequential=PLOTLY_SEQUENTIAL, diverging=PLOTLY_DIVERGING),
+        margin=dict(l=60, r=30, t=80, b=55),
+    ))
+    pio.templates.default = name
+    return name
+
+
+def save_html(fig, name: str) -> Path:
+    """Save an interactive figure to reports/interactive/<name>.html (Plotly JS from CDN)."""
+    HTML_DIR.mkdir(parents=True, exist_ok=True)
+    path = HTML_DIR / f"{name}.html"
+    fig.write_html(path, include_plotlyjs="cdn", full_html=True, auto_play=False,
+                   config={"displaylogo": False, "responsive": True})
+    return path

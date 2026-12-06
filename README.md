@@ -37,6 +37,7 @@ The raw file is **not committed** (too large for GitHub). See [Reproduce](#repro
 ├── src/                # reusable helper functions imported by notebooks
 ├── reports/
 │   ├── figures/        # exported charts for the report and slides
+│   ├── interactive/    # standalone Plotly HTML charts; open index.html in a browser
 │   └── cleaning_log.md # before/after record of every transformation
 ├── requirements.txt
 └── README.md
@@ -50,7 +51,7 @@ The raw file is **not committed** (too large for GitHub). See [Reproduce](#repro
 | 02 | `02_cleaning_wrangling.ipynb` — missing values, redundant attributes, outliers, category standardisation | Data preparation & wrangling (20%) |
 | 03 | `03_data_reduction.ipynb` — stratified sampling, temporal aggregation, PCA on weather variables | Data reduction (15%) |
 | 04 | `04_eda_static.ipynb` — distributions, time series, multivariate (matplotlib / seaborn) | Visualization variety, insights |
-| 05 | `05_interactive_viz.ipynb` — Plotly maps and drill-downs | Interactive visualizations |
+| 05 | `05_interactive_plotly.ipynb` — 8 Plotly charts: range slider, metric dropdown, animated map, zoomable grid map, toggle heatmap, sunburst drill-down, bubble scatter, 3-D PCA | Interactive visualizations |
 | 06 | `06_insights_ethics.ipynb` — key findings, misleading-chart checks, accessibility | Insights, ethics & design |
 
 ## Reproduce
