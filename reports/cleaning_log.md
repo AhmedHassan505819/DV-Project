@@ -1,21 +1,33 @@
 # Cleaning & Transformation Log
 
-Every change made to the data is recorded here, with before/after evidence.
-The technical report's cleaning section is built from this table.
+Generated automatically by `notebooks/02_cleaning_wrangling.ipynb`, so it always matches the code.
+Issues were identified in `notebooks/01_load_and_profile.ipynb` (section 10). Before/after figures: `reports/figures/02_*.png`.
 
-**Issues identified:** see section 10 of `notebooks/01_load_and_profile.ipynb`. It lists 17 issues, each with evidence and a planned treatment.
-Raw-data figures ("before" evidence): `reports/figures/01_*.png`.
+| # | Step | Column(s) | Problem found (before) | Action taken | Justification | Rows before → after | Cols before → after | Values changed |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Parse timestamps | Start_Time, End_Time, Weather_Timestamp | Dates stored as text in 3 formats (seconds / micro- / nanoseconds) | Parsed to datetime64 with an ISO-8601 parser | Enables sorting, durations and time features; unifies formats before duplicate detection | 7,728,394 → 7,728,394 | 46 → 46 | 1,486,332 |
+| 2 | Remove exact duplicates | all except ID | 117,695 rows identical to another row in every column but ID | Dropped the copies, kept the first occurrence | Duplicates double-count accidents and bias every frequency chart | 7,728,394 → 7,610,699 | 46 → 46 | 0 |
+| 3 | Collapse repeated reports | Start_Time, Start_Lat, Start_Lng | 423,908 extra reports of an event already recorded (same time and location) | Kept one row per event: highest Severity, then latest End_Time | One accident must count once; peak severity and the latest update describe the incident best | 7,610,699 → 7,186,791 | 46 → 46 | 0 |
+| 4 | Drop constant / redundant columns | Country, Turning_Loop, End_Lat, End_Lng, Wind_Chill(F), Civil_Twilight, Nautical_Twilight, Astronomical_Twilight | 2 constant columns, 2 derivable end coordinates, 1 near-duplicate, 3 overlapping day/night columns | Dropped 8 columns | They add no information or duplicate another column; removing them simplifies every later step | 7,186,791 → 7,186,791 | 46 → 38 | 0 |
+| 5 | Disguised missing values | Weather_Condition | 'N/A Precipitation' used as if it were a weather type | Converted to missing (NaN) | A placeholder is not a category; it would appear as fake weather in charts | 7,186,791 → 7,186,791 | 38 → 38 | 2,798 |
+| 6 | Standardise wind direction | Wind_Direction | 24 labels for 18 concepts (CALM/Calm, VAR/Variable, North/N …) | Mapped to 16 compass points + Calm + Variable | Split categories under-count each concept; 'Calm' was split into two bars | 7,186,791 → 7,186,791 | 38 → 38 | 1,694,735 |
+| 7 | Group weather into families | Weather_Condition → Weather_Family, Weather_Intensity, Is_Windy | 143 labels, many spellings of the same weather (27 for thunderstorms) | Rule-based mapping to 6 families + ordinal intensity + windy flag (3 new columns) | Readable categories while keeping intensity and wind information | 7,186,791 → 7,186,791 | 38 → 41 | 7,024,538 |
+| 8 | Standardise city names | City | 57 city names split by capitalisation or whitespace | Replaced every variant with the most frequent spelling in its state | Keeps true spellings (McAllen) while merging variants | 7,186,791 → 7,186,791 | 41 → 41 | 4,354 |
+| 9 | Standardise zip codes | Zipcode | Mixed 5-digit and ZIP+4 formats plus malformed values | Truncated to 5 digits; malformed values set to missing | One consistent geographic key at the 5-digit level | 7,186,791 → 7,186,791 | 41 → 41 | 2,069,643 |
+| 10 | Impossible weather values → missing | Temperature(F), Humidity(%), Pressure(in), Wind_Speed(mph), Precipitation(in) | Values outside physical limits (e.g. 207 °F, 1,087 mph, 0 inHg, 10 in/h placeholder) | Set to NaN using physical limits (src/cleaning.py: PLAUSIBLE) | Recording errors, not rare events; the IQR rule would wrongly remove real extreme weather | 7,186,791 → 7,186,791 | 41 → 41 | 815 |
+| 11 | Cap visibility at 10 mi | Visibility(mi) | 29,063 values above 10 mi from stations using a different reporting scale | Capped at 10 mi ('10 or more') | Harmonises two reporting conventions; 10 mi is the US standard maximum | 7,186,791 → 7,186,791 | 41 → 41 | 29,063 |
+| 12 | Duration feature + impossible durations | Start_Time, End_Time → Duration_min | Incidents 'lasting' days to a year (3,644 at exactly 365 days) | New column Duration_min; values over 24 h set to NaN | Unclosed incidents in the source system, not real traffic impact; 99.5% end within 21 h | 7,186,791 → 7,186,791 | 41 → 42 | 28,405 |
+| 13 | Calm wind → 0 mph | Wind_Speed(mph) | 366,926 missing speeds on rows marked calm | Set to 0 mph | Calm wind is 0 mph by definition; every other calm row already reports 0 | 7,186,791 → 7,186,791 | 42 → 42 | 366,926 |
+| 14 | Recover weather from same station + hour | Temperature(F), Humidity(%), Pressure(in), Visibility(mi), Wind_Speed(mph), Weather_Condition, Wind_Direction | Weather block missing together (~2% of rows) because no report was attached | Filled from other accidents at the same Airport_Code in the same hour (median / first) | Re-uses the same station's real report for the same hour, not a global estimate; unmatched rows stay NaN | 7,186,791 → 7,186,791 | 42 → 42 | 30,604 |
+| 15 | Fill timezone from state | Timezone | 7,375 rows without timezone | Filled with the state's most common timezone | Timezone is determined by location; exact for single-timezone states | 7,186,791 → 7,186,791 | 42 → 42 | 7,375 |
+| 16 | Precipitation reporting flag | Precipitation(in) → Precip_Reported | 28% missing, depending on the data provider (missing not at random) | Left as NaN; added boolean Precip_Reported | Zero or median imputation would fabricate 'no rain' / average rain for unreported records | 7,186,791 → 7,186,791 | 42 → 43 | 0 |
+| 17 | Derive time and road features | Year, Month, Hour, Weekday, Is_Weekend, Season, Is_Highway | Time and road type only implicit in timestamps and street names | Derived 7 new columns | Needed for time-series, calendar heatmaps and road-type comparisons | 7,186,791 → 7,186,791 | 43 → 50 | 0 |
+| 18 | Drop working columns | Description, Weather_Timestamp | Free text and a helper timestamp not used in any visualization | Dropped 2 columns | Reduces memory and keeps the analysis dataset focused | 7,186,791 → 7,186,791 | 50 → 48 | 0 |
+| 19 | Type optimisation | 13 text columns, 7 numeric columns | Text and float64 columns use 2.80 GB | Text → category; weather numbers → float32 | Same information in 0.92 GB; faster grouping for every later notebook | 7,186,791 → 7,186,791 | 48 → 48 | 0 |
 
-| # | Step | Column(s) | Problem found (before) | Action taken | Justification | Rows / cols affected (after) | Notebook |
-|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | |
+## Remaining limitations
 
-## Missing values
-
-## Redundant / derivable attributes
-
-## Outliers
-
-## Category standardisation
-
-## Data reduction
+- `Precipitation(in)` is still missing where it was never reported; use `Precip_Reported` to state the sample.
+- Weather fields remain missing where no report exists for the station and hour.
+- `Sunrise_Sunset` is missing for 0.3% of rows; charts by day/night exclude them.
+- Coverage: 48 contiguous states + DC only; 2023 contains January–March only; the provider mix changes in 2020.
