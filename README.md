@@ -82,7 +82,7 @@ jupyter lab
 | Alt text for key figures | [`reports/alt_text.md`](reports/alt_text.md) |
 | Reduced datasets + manifest | [`data/processed/`](data/processed/), [`MANIFEST.csv`](data/processed/MANIFEST.csv) |
 | Technical report (15–20 pages) | [`reports/US_Accidents_Technical_Report.docx`](reports/US_Accidents_Technical_Report.docx) |
-| Presentation (12–15 min, 17 slides) | Shared separately as a slide deck |
+| Presentation (12–15 min, 17 slides) | [`reports/US_Accidents_Presentation.pdf`](reports/US_Accidents_Presentation.pdf) |
 
 ## Key findings
 
