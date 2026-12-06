@@ -81,7 +81,7 @@ jupyter lab
 | 8 interactive Plotly charts + gallery | [`reports/interactive/index.html`](reports/interactive/index.html) (open in a browser; needs internet for Plotly) |
 | Alt text for key figures | [`reports/alt_text.md`](reports/alt_text.md) |
 | Reduced datasets + manifest | [`data/processed/`](data/processed/), [`MANIFEST.csv`](data/processed/MANIFEST.csv) |
-| Technical report (15–20 pages) | Shared separately as a document |
+| Technical report (15–20 pages) | [`reports/US_Accidents_Technical_Report.docx`](reports/US_Accidents_Technical_Report.docx) |
 | Presentation (12–15 min, 17 slides) | Shared separately as a slide deck |
 
 ## Key findings
