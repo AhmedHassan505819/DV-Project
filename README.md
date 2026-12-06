@@ -38,6 +38,7 @@ The raw file is **not committed** (too large for GitHub). See [Reproduce](#repro
 ├── reports/
 │   ├── figures/        # exported charts for the report and slides
 │   ├── interactive/    # standalone Plotly HTML charts; open index.html in a browser
+│   ├── alt_text.md     # screen-reader descriptions of key figures
 │   └── cleaning_log.md # before/after record of every transformation
 ├── requirements.txt
 └── README.md
@@ -71,13 +72,34 @@ kaggle datasets download -d sobhanmoosavi/us-accidents -p data/raw --unzip
 jupyter lab
 ```
 
+## Deliverables
+
+| Deliverable | Where |
+|---|---|
+| Cleaning log (before/after of every step) | [`reports/cleaning_log.md`](reports/cleaning_log.md) |
+| 35 static figures | [`reports/figures/`](reports/figures/) |
+| 8 interactive Plotly charts + gallery | [`reports/interactive/index.html`](reports/interactive/index.html) (open in a browser; needs internet for Plotly) |
+| Alt text for key figures | [`reports/alt_text.md`](reports/alt_text.md) |
+| Reduced datasets + manifest | [`data/processed/`](data/processed/), [`MANIFEST.csv`](data/processed/MANIFEST.csv) |
+| Technical report (15–20 pages) | Shared separately as a document |
+| Presentation (12–15 min, 17 slides) | Shared separately as a slide deck |
+
+## Key findings
+
+1. **Pooled severity trends are an artefact.** The pooled severe share falls from 34.2% (2016) to 7.8% (2022), but within Source2 it stays at 30.3–36.8%. One provider changed how it labels severity, so every severity comparison uses Source2, 2016–2022.
+2. **Road context drives severity.** Highway accidents are 59.3% severe vs 17.6% elsewhere; weather adds a smaller effect (Snow / Ice 44.1% vs Clear 31.5%).
+3. **Fewer but worse: nights and weekends.** 2 am is 47.3% severe vs 25.0% at 8 am; weekend daytime 56.6% vs 23.9% in the weekday rush.
+
+Severity in this dataset measures impact on traffic (delay), not injury.
+
 ## Team
 
-| Member | Responsibilities |
-|---|---|
-| _name_ | |
-| _name_ | |
-| _name_ | |
+| # | Name | CMS ID | Role | Notebooks and code | Presents (slides) |
+|---|---|---|---|---|---|
+| 1 | | | Data preparation | 01, 02; `src/data_io.py`, `src/cleaning.py`; cleaning log | 1–5: introduction, dataset, profiling, cleaning |
+| 2 | | | Reduction and time patterns | 03; time charts in 04 (seasonality, hour of day, STL) | 6–8: reduction, severity drift, when |
+| 3 | | | Place, conditions and interaction | Place, conditions, multivariate and network charts in 04; 05; `src/viz_style.py` | 9–12: where, conditions, interactive demo, 2020 outage |
+| 4 | | | Ethics, insights and conclusions | 06; `reports/alt_text.md`; public k = 10 grid | 13–17: misleading charts, accessibility, privacy and bias, takeaways |
 
 ## Citation
 

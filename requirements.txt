@@ -1,7 +1,6 @@
 pandas>=2.3
 numpy>=2.3
 pyarrow>=22.0
-dask[dataframe]>=2026.11
 matplotlib>=3.10
 seaborn>=0.13
 plotly>=6.0
