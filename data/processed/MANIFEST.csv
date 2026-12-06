@@ -1,0 +1,14 @@
+file,technique,rows,columns,size_KB,reduction_x,used_for
+agg_daily.parquet,Aggregation (time),2572,8,134.4,2794.2,"Time series, calendar views, source coverage"
+agg_weekly.parquet,Aggregation (time),377,2,7.3,19063.1,Smoothed time series
+agg_monthly.parquet,Aggregation (time),87,7,7.6,82606.8,Long-term trend
+agg_hour_weekday.parquet,Aggregation (calendar),168,5,7.8,42778.5,Hour x weekday heatmap
+agg_grid_0p1deg.parquet,Aggregation (spatial),33670,6,274.6,213.4,Interactive density map
+agg_state.parquet,Aggregation (spatial),49,7,7.4,146669.2,State choropleth and rankings
+agg_state_month.parquet,Aggregation (spatial + time),3957,4,52.1,1816.2,Animated / filtered state map
+agg_weather_severity.parquet,Aggregation (category),52,4,3.7,138207.5,Weather vs severity
+agg_road_features.parquet,Aggregation (category),26,5,4.2,276415.0,Road feature comparison
+agg_daynight_hour.parquet,Aggregation (category),36,4,3.7,199633.1,Day vs night
+agg_severity_year_source.parquet,Aggregation (time x source),22,4,3.4,326672.3,Severity labelling drift check
+sample_stratified_2pct.parquet,"Stratified sampling (State x Severity, 2%)",143734,49,12697.9,50.0,"Scatter, pairplot, PCA, interactive charts"
+sample_weather_pca.parquet,PCA (5 -> 4 dimensions),139106,17,5441.7,51.7,Multivariate weather analysis
